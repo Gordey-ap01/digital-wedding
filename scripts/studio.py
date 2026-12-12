@@ -1,12 +1,22 @@
 """Local-only preview. Serves site/ and refreshes the fixed supplier list on request."""
 import json
+import socket
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 from refresh import run, OUT
 
-HOST = '127.0.0.1:8765'
+HOST = '127.0.0.1:49371'
 lock = threading.Lock()
+
+
+class StudioServer(ThreadingHTTPServer):
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -42,5 +52,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print('LUMÉ · Gordey_ap01 · http://'+HOST,flush=True)
-    ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+    with StudioServer(('127.0.0.1',49371),Handler) as server:
+        print('LUME / Gordey_ap01 / http://'+HOST,flush=True)
+        server.serve_forever()
