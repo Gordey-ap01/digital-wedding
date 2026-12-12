@@ -28,7 +28,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests
-      - run: node tests/warp.mjs
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: npm test
       - name: Load last published observations
         run: python scripts/previous.py
       - name: Check offers and software

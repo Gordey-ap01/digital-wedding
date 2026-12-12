@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Микрофон · LUMÉ</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="games/pad.css">
+</head><body class="guest"><main>
+<div class="brand"><img src="assets/mark.svg" alt="">LUMÉ</div>
+<p id="network">Связь с пультом</p><h1>Голосовая игра</h1>
+<p id="info">Включите микрофон и оставьте оба окна открытыми. Говорите или напевайте с комфортной громкостью. На пульт передаётся только уровень звука.</p>
+<button id="listen" class="btn solid">Включить микрофон</button><meter value="0" max="1"></meter>
+<p class="credit">Digital свадьба · Gordey_ap01</p>
+<script type="module">
+import {microphone} from './games/input.js'
+const origin=decodeURIComponent(location.hash.slice(1)),btn=document.querySelector('#listen'),info=document.querySelector('#info')
+let stop,received=Date.now()
+if(!/^http:\/\/(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|127\.)[\d.]+:\d+$/.test(origin)||!opener){
+  info.textContent='Откройте микрофон с локального пульта гостя.';btn.hidden=true
+}
+window.onmessage=e=>{
+  if(e.source!==opener||e.origin!==origin)return
+  received=Date.now()
+  document.querySelector('h1').textContent=e.data.title
+  document.querySelector('#network').textContent=e.data.status+' · '+e.data.side+' · '+e.data.score
+}
+btn.onclick=async()=>{
+  if(stop){stop();stop=null;window.close();return}
+  btn.disabled=true
+  try{
+    received=Date.now()
+    stop=await microphone((v,cal)=>{
+      document.querySelector('meter').value=v
+      info.textContent=cal?'Секунда тишины':Date.now()-received>3500?'Пульт не отвечает. Вернитесь к кнопкам.':'Смотрите на проектор. Аудио не записывается.'
+      if(!window.opener||opener.closed){stop?.();window.close();return}
+      opener.postMessage({volume:v},origin)
+    })
+    btn.textContent='Выключить и вернуться'
+  }catch(e){info.textContent=e.message}
+  finally{btn.disabled=false}
+}
+window.onpagehide=()=>stop?.()
+</script></main></body></html>

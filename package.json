@@ -1,0 +1,21 @@
+{
+  "name": "lume-wedding-arcade",
+  "version": "1.0.0",
+  "author": "Gordey_ap01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hall": "node scripts/hall.mjs",
+    "test": "node tests/warp.mjs && node tests/games.mjs && node tests/room.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

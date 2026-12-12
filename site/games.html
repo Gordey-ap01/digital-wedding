@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e13">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<script type="module" src="common.js"></script>
+<title>50 игр на свадьбу · LUMÉ</title>
+<meta name="description" content="Игры для молодожёнов и гостей. Одна комната, общий экран и смартфоны вместо пультов.">
+<link rel="preload" href="assets/grandprix.webp" as="image">
+<link rel="stylesheet" href="games/pad.css">
+<link rel="stylesheet" href="games/arcade.css">
+<script type="module" src="games/main.js"></script>
+</head><body class="arcade">
+<header></header>
+<main>
+<div id="library">
+<section class="feature">
+<div class="wrap">
+<div class="eyebrow"><i data-icon="spark"></i>50 игр для вашей свадьбы</div>
+<h1>Моторы <em>любви</em></h1>
+<p>Превратите голос в скорость. Два стола, два свадебных кабриолета и одна финишная черта.</p>
+<div class="line"><a href="#game-1" class="btn solid"><i data-icon="play"></i>К гонке</a><a href="#collection" class="textlink">Все игры <i data-icon="down"></i></a></div>
+</div></section>
+<div class="wrap catalog" id="collection">
+<div class="line libraryHead"><h2>Игротека <em>вечера</em></h2><button class="btn outline invite">Подключить гостей <i data-icon="up"></i></button></div>
+<div class="tools"><label class="find"><span>Поиск</span><input id="query" type="search" placeholder="Название или механика"></label><label>Программа<select id="set"><option value="all">Все игры</option><option value="fav">Моё избранное</option><option value="dinner">За столом</option><option value="couple">Только для двоих</option><option value="loud">Громкая компания</option><option value="joint">Без соперничества</option></select></label>
+<a class="textlink" href="game-study.html">Обзор рынка <i data-icon="up"></i></a></div>
+<div id="tags"></div>
+<div class="row"><span id="found" role="status"></span><button class="textlink" id="random">Случайная игра <i data-icon="refresh"></i></button></div>
+<div id="cards"></div>
+</div></div>
+<section class="wrap" id="studio" hidden>
+<div class="row studioTitle"><a class="textlink" href="#collection"><i data-icon="left"></i>Игротека</a><div class="line"><button class="textlink invite">Гости · <span class="crowd">0</span></button><button class="btn outline" id="output">Окно проектора <i data-icon="up"></i></button></div></div>
+<div class="console">
+<div class="leftPanel">
+<div class="stageBox"><canvas width="1600" height="900" aria-label="Игровая сцена"></canvas></div>
+<div class="row actions"><button class="btn solid" id="toggle">Начать игру</button><button class="textlink" id="finish">Финал</button><button class="textlink" id="clear" title="Начать заново"><i data-icon="refresh"></i>Сначала</button><button class="textlink" id="full">На весь экран</button></div>
+<p class="notice" role="status"></p>
+<div class="row"><span class="eyebrow">Пульты команд</span><button id="advance" hidden>Открыть главу →</button></div>
+<div id="panels"></div>
+<div id="drawBox" hidden>Рисуйте здесь. Рисунок появится на проекции</div>
+</div>
+<div class="rightPanel">
+<div class="row"><span id="category" class="eyebrow"></span><button id="fave" aria-label="В избранное">♡</button></div>
+<h1 id="gameTitle"></h1>
+<p id="rule"></p>
+<p id="tips"></p>
+<div class="row"><button id="before" class="circle" aria-label="Предыдущая игра" data-icon="left"></button><span id="gameNo"></span><button id="after" class="circle" aria-label="Следующая игра" data-icon="arrow"></button></div>
+<details id="settings"><summary>Настроить игру</summary>
+<label>Первая сторона<input maxlength="20" id="team0" value="Персик"></label><label>Вторая сторона<input maxlength="20" id="team1" value="Мята"></label>
+<div id="customPic" hidden><label>Фотография<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="defaultPhoto">Вернуть иллюстрацию</button></div>
+<div id="customFacts" hidden><p>Одна строка на вопрос. Разделитель — вертикальная черта. Последняя цифра — верный вариант от 1 до 4.</p><textarea id="facts" rows="9"></textarea></div>
+<button class="btn outline" id="apply">Сохранить и сбросить раунд</button><p id="validation" role="status"></p>
+</details>
+<details id="voiceSettings" hidden><summary>Микрофон компьютера</summary><p>Для сравнения двух голосов лучше по одному телефону на сторону. Для проверки здесь можно выбрать одну сторону. Говорите без напряжения. После включения дайте секунду тишины.</p><div class="row"><button id="m0">Сторона 1</button><button id="m1">Сторона 2</button><button id="mute">Выкл.</button></div><meter id="meter" min="0" max="1"></meter><p id="audioStatus"></p></details>
+<details id="tracker" hidden><summary>Камера пола · эксперимент</summary>
+<p>Разделите пустой кадр на две половины с четырьмя квадратами в каждой. В №15 используйте четыре вертикальные полосы на сторону. Камера должна смотреть прямо на поле. Кадр обрабатывается локально.</p>
+<canvas id="zones" width="320" height="180"></canvas><video hidden muted playsinline id="camera"></video>
+<div class="row"><button id="capture">Включить</button><button id="baseline">Пустой пол</button><button id="camOff">Выкл.</button></div>
+<label>Порог движения<input id="threshold" type="range" min="10" max="95" value="36"></label>
+<p id="camStatus"></p><p>Это оценка изменения яркости без распознавания людей. Проверьте с проекцией на пустом полу. При ложных шагах используйте кнопки. Ходите по свободной площадке без бега.</p></details>
+<details><summary>Управление и звук</summary>
+<label class="check"><input type="checkbox" id="sound" checked>Звук с компьютера ведущего</label>
+<p>Пробел запускает или ставит игру на паузу, Esc закрывает полный экран. Команда слева использует Q W E R, справа U I O P. Это первые четыре кнопки. Для больших полей используйте пульты. Только ведущий подтверждает судейские решения.</p>
+<p>Нажмите «Окно проектора», перенесите его на второй экран и дважды нажмите внутри. Секреты и служебные кнопки остаются у ведущего. Пульт должен быть видимым.</p>
+</details>
+<details id="results"><summary>Счёт вечера</summary><p id="standings"></p><button id="totals">Итоги на проектор</button><div id="history"></div><div class="row"><button id="export">Скачать</button><button id="resetScores">Обнулить</button></div><p>Одна победа за выигранную игру. Ничьи и совместные раунды сохраняются отдельно. Итог считается по левой и правой стороне, даже если меняются имена. Результаты остаются до перезагрузки страницы.</p></details>
+</div></div></section>
+</main>
+<dialog id="connect"><div class="row"><div class="eyebrow">LUMÉ · Зал</div><button class="circle" id="close" aria-label="Закрыть" data-icon="x"></button></div>
+<h3>Телефоны гостей</h3>
+<div id="startRoom"><p>По одному QR-коду на весь вечер. Гость выбирает команду, а ведущий меняет игры. В личных раундах секрет видит первый подключённый капитан стороны.</p>
+<button class="btn solid" id="online">Создать интернет-комнату</button>
+<p>Для поиска устройств используется PeerJS Cloud. Кнопки и уровень голоса передаются через WebRTC. Аудио не записывается. Подключайте по одному капитану за стол. Проверьте сеть заранее.</p>
+<button id="lan" class="btn outline" hidden>По Wi-Fi зала</button>
+<p id="lanHelp">Для игры по своей сети запустите локальный сервер зала. <a href="game-study.html#connect">Инструкция ↗</a></p></div>
+<div id="qrPanel" hidden><img alt="QR-код пульта гостя" id="qr"><label id="ipLabel" hidden>Сеть зала<select id="ip"></select></label><div class="row"><a href="#" id="url" target="_blank" rel="noopener">Пульт гостя ↗</a><button id="copy">Копировать ссылку</button></div>
+<p>Подключено · <b class="crowd">0</b> <span id="players"></span></p>
+<button class="btn solid" id="projectQR">Показать QR на проекторе</button></div>
+<p id="connectionStatus" role="status"></p><button id="disconnect" hidden>Закрыть комнату</button>
+</dialog>
+<footer class="wrap"><a href="index.html" class="brand"><img src="assets/mark.svg" alt="">LUMÉ</a><span>Digital свадьба &nbsp; · &nbsp; <strong>Gordey_ap01</strong></span><a href="https://github.com/Gordey-ap01/digital-wedding" target="_blank" rel="noopener">Проект на GitHub ↗</a></footer>
+</body></html>
