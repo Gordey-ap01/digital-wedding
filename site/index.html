@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e13">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<script type="module" src="common.js"></script>
+<title>Digital свадьба · LUMÉ — свадебный мэппинг</title>
+<meta name="description" content="Световые сцены на президиуме, танцполе и экране. Посмотрите, как может пройти вечер, и соберите программу свадьбы.">
+<link rel="preload" href="assets/presidium.webp" as="image">
+<link rel="stylesheet" href="show.css">
+<script type="module" src="show.js"></script>
+</head>
+<body class="home" id="top">
+<header></header>
+<main>
+<section class="hero" aria-label="Презентация">
+  <div class="backdrop"><img src="assets/presidium.webp" fetchpriority="high" class="focus" alt="На драпировке за молодожёнами и на столе вспыхивают огромные цветы из света"></div>
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap intro">
+    <div class="eyebrow"><i data-icon="spark"></i>Свадебный видеомэппинг</div>
+    <h1>Digital <em>свадьба</em></h1>
+    <p>Оживляем декор светом, превращаем танцпол в&nbsp;сцену, а&nbsp;снимки гостей&nbsp;— в&nbsp;ваш общий портрет.</p>
+    <div class="line"><button class="btn solid" id="watch"><i data-icon="play"></i>Смотреть шоу</button><a class="textlink" href="#scenes">О проекте <i data-icon="down"></i></a></div>
+  </div>
+  <div class="wrap reel" aria-label="Выбор проекции">
+    <div id="thumbs"></div>
+    <div class="steps"><span id="number">01</span><span class="slash">/</span>05<button class="circle" aria-label="Предыдущая проекция" data-icon="left" id="prev"></button><button class="circle" aria-label="Следующая проекция" data-icon="arrow" id="next"></button></div>
+  </div>
+</section>
+<section class="wrap section" id="scenes">
+  <div class="eyebrow"><i data-icon="spark"></i>Сцены вечера</div>
+  <h2>Пять глав <em>вашей истории</em></h2>
+  <div class="story">
+    <figure><img id="scenePicture" alt=""><figcaption>Концепт проекции · LUMÉ × Gordey_ap01</figcaption></figure>
+    <div id="storyList"></div>
+  </div>
+</section>
+<section class="packages" id="packages"><div class="wrap section">
+  <div class="eyebrow"><i data-icon="spark"></i>Программы</div>
+  <h2>Выберите <em>масштаб</em></h2>
+  <div class="packgrid"></div>
+  <p class="note">Предварительные цены для Комсомольска-на-Амуре. Включены подготовка контента, настройка и работа оператора до 5 часов. Зал, ведущий, отдельный подвес и выезд за город рассчитываются отдельно.</p>
+</div></section>
+<section class="wrap section estimate" id="estimate">
+  <div><div class="eyebrow"><i data-icon="spark"></i>Ваша программа</div>
+  <h2>Соберём <em>вечер</em></h2>
+  <p>Выберите основу и дополнения. Сохраните расчёт, чтобы обсудить его с ведущим и декоратором.</p>
+  <p class="note">Перед подтверждением проверим возможности зала, расположение столов и свет. Иллюстрации показывают концепцию оформления.</p></div>
+  <form id="cost">
+    <label>Программа<select id="plan"></select></label>
+    <div id="extras"></div>
+    <div class="total">Ориентир <output id="sum"></output></div>
+    <button class="btn solid" type="button" id="save"><i data-icon="download"></i>Сохранить расчёт</button>
+  </form>
+</section>
+</main>
+<dialog id="film" aria-label="Шоу проекций">
+  <div class="slides"></div><div class="progress"></div>
+  <button class="circle close" data-icon="x" aria-label="Закрыть"></button>
+  <div class="captions"><div class="eyebrow">LUMÉ · Концепт вечера</div><h2></h2><p></p></div>
+  <div class="controls"><button class="circle" id="before" aria-label="Предыдущая сцена" data-icon="left"></button><button class="circle" id="pause" aria-label="Пауза" data-icon="pause"></button><button class="circle" id="after" aria-label="Следующая сцена" data-icon="arrow"></button><span>Gordey_ap01</span></div>
+</dialog>
+<footer class="wrap"><a href="index.html" class="brand"><img src="assets/mark.svg" alt="">LUMÉ</a><span>Digital свадьба &nbsp; · &nbsp; <strong>Gordey_ap01</strong></span><a href="https://github.com/Gordey-ap01/digital-wedding" target="_blank" rel="noopener">Проект на GitHub ↗</a></footer>
+</body></html>

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ossia/score",
+    "repo": "ossia/score",
+    "name": "ossia score",
+    "type": "Мэппинг",
+    "note": "Разложить видео по выходам, связать таймлайн с OSC и MIDI. Проверить экспорт проекта на резервном ПК.",
+    "attempt": "2026-12-12T14:07:50+00:00",
+    "version": "v3.9.0",
+    "released": "2026-10-15T20:33:28Z",
+    "checked": "2026-12-12T14:07:52+00:00",
+    "ok": true
+  },
+  {
+    "id": "obsproject/obs-studio",
+    "repo": "obsproject/obs-studio",
+    "name": "OBS Studio",
+    "type": "Эфир",
+    "note": "Собрать заставку, карусель и поздравления. Отдать программный выход на экран ведущего.",
+    "attempt": "2026-12-12T14:07:52+00:00",
+    "version": "33.0.3",
+    "released": "2026-11-22T02:06:35Z",
+    "checked": "2026-12-12T14:07:55+00:00",
+    "ok": true
+  },
+  {
+    "id": "bitfocus/companion",
+    "repo": "bitfocus/companion",
+    "name": "Bitfocus Companion",
+    "type": "Пульт",
+    "note": "Собрать кнопки ведущего, связать OBS по WebSocket с OSC-командами для сцен.",
+    "attempt": "2026-12-12T14:07:56+00:00",
+    "version": "v5.1.4",
+    "released": "2026-12-06T17:03:46Z",
+    "checked": "2026-12-12T14:07:58+00:00",
+    "ok": true
+  },
+  {
+    "id": "mcallegari/qlcplus",
+    "repo": "mcallegari/qlcplus",
+    "name": "QLC+",
+    "type": "Свет",
+    "note": "Вызвать заранее записанные световые сцены по OSC. Выход через согласованный с площадкой интерфейс DMX.",
+    "attempt": "2026-12-12T14:07:59+00:00",
+    "version": "QLC+_5.3.1",
+    "released": "2026-11-05T22:24:41Z",
+    "checked": "2026-12-12T14:08:00+00:00",
+    "ok": true
+  },
+  {
+    "id": "aiogram/aiogram",
+    "repo": "aiogram/aiogram",
+    "name": "aiogram",
+    "type": "Гости",
+    "note": "Принять фото, видеосообщения и аудио через Telegram Bot API в очередь модерации на отдельной машине.",
+    "attempt": "2026-12-12T14:08:01+00:00",
+    "version": "v3.34.0",
+    "released": "2026-11-22T21:54:41Z",
+    "checked": "2026-12-12T14:08:03+00:00",
+    "ok": true
+  },
+  {
+    "id": "opencv/opencv",
+    "repo": "opencv/opencv",
+    "name": "OpenCV",
+    "type": "Интерактив",
+    "note": "Выровнять координаты камеры и пола, отфильтровать шум, найти центры движущихся областей.",
+    "attempt": "2026-12-12T14:08:04+00:00",
+    "version": "5.1.0",
+    "released": "2026-11-06T09:58:19Z",
+    "checked": "2026-12-12T14:08:06+00:00",
+    "ok": true
+  },
+  {
+    "id": "godotengine/godot",
+    "repo": "godotengine/godot",
+    "name": "Godot Engine",
+    "type": "Интерактив",
+    "note": "Рисовать круги, лепестки и счёт игры. Запустить резервный режим с клавиатуры.",
+    "attempt": "2026-12-12T14:08:06+00:00",
+    "version": "4.8-stable",
+    "released": "2026-12-10T19:16:23Z",
+    "checked": "2026-12-12T14:08:08+00:00",
+    "ok": true
+  },
+  {
+    "id": "python-pillow/Pillow",
+    "repo": "python-pillow/Pillow",
+    "name": "Pillow",
+    "type": "Финал",
+    "note": "Обрезать фотографии, считать средний цвет и собрать мозаику в оригинальном разрешении экрана.",
+    "attempt": "2026-12-12T14:08:09+00:00",
+    "version": "13.0.0",
+    "released": "2026-10-16T22:37:44Z",
+    "checked": "2026-12-12T14:08:10+00:00",
+    "ok": true
+  },
+  {
+    "id": "paperManu/splash",
+    "repo": "paperManu/splash",
+    "name": "Splash",
+    "type": "Мэппинг",
+    "note": "Альтернатива для Linux и 3D-калибровки нескольких проекторов. Это зеркало, проверить основной проект перед установкой.",
+    "attempt": "2026-12-12T14:08:11+00:00",
+    "version": "0.10.8",
+    "released": "2024-03-05T13:55:32Z",
+    "checked": "2026-12-12T14:08:13+00:00",
+    "ok": true
+  }
+]
