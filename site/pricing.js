@@ -128,7 +128,7 @@ async function prices(refresh=false){
   finally{btn.disabled=false}
 }
 $('#fetchPrice').onclick=()=>prices(true)
-prices()
+const firstPrices=prices()
 
 function renderApps(){
   const roles=['Все',...new Set(apps.map(x=>x.type))]
@@ -162,7 +162,22 @@ async function releases(live){
   finally{btn.disabled=false}
 }
 $('#getSoft').onclick=()=>releases(true)
-releases(false)
+const firstReleases=releases(false)
+
+// Both lists expand above the finance section. Keep direct URLs on their
+// requested chapter while the initial fonts, images and data arrive.
+let align=true
+for(const name of ['wheel','touchstart','pointerdown','keydown']){
+  window.addEventListener(name,()=>{align=false},{once:true,passive:true})
+}
+const loaded=document.readyState==='complete'?Promise.resolve():new Promise(resolve=>window.addEventListener('load',resolve,{once:true}))
+function alignChapter(){
+  const section=document.getElementById(location.hash.slice(1))
+  if(align && section?.matches('section'))section.scrollIntoView({behavior:'instant'})
+}
+for(const promise of [firstPrices,firstReleases,loaded,document.fonts.ready]){
+  promise.then(()=>requestAnimationFrame(alignChapter))
+}
 
 $('#discover').onclick=async()=>{
   const box=$('#githubResults'), btn=$('#discover')
