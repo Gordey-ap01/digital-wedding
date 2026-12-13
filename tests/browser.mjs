@@ -45,7 +45,7 @@ try{
   await host.selectOption('#set','fav')
   assert.equal(await host.locator('.card').count(),1)
   await host.selectOption('#set','all')
-  await host.click('.feature a')
+  await host.click('.feature a[href="#game-1"]')
   await host.waitForSelector('#toggle')
   await host.waitForTimeout(300)
   await shot(host,'Game')

@@ -1,0 +1,64 @@
+@font-face{font-family:Festival;src:url(lat.woff2)}@font-face{font-family:Festival;src:url(cyr.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:Manrope;src:url(../assets/manrope-latin.woff2);font-weight:200 800}
+@font-face{font-family:Manrope;src:url(../assets/manrope-cyrillic.woff2);font-weight:200 800;unicode-range:U+0400-052F}
+*{box-sizing:border-box}body{background:#100f1f;color:#fff9ed;font:550 16px/1.6 Manrope,sans-serif;margin:0}
+::selection{background:#ffe156;color:#17172a}
+body,dialog{--sun:#ffdf53;--mint:#69ecd5;--mute:#c5c2d8;--edge:#fff2}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:#fff6}
+a:hover,.quiet:hover{color:var(--sun)}
+header,footer,main{width:min(92%,1500px);margin:auto}
+header,footer,.line,nav,.brand,.buttons,#tabs{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.line,header,footer{justify-content:space-between}
+header{height:88px}header span,footer{color:var(--mute);font-size:14px}
+nav a,.brand{text-decoration:none}nav a{font-size:15px}
+#mirror{font-size:15px;color:var(--sun);padding:0}
+.brand{font:700 29px Georgia;letter-spacing:1.5px;gap:11px}
+.hero{padding-block:3.3vw 5vw;display:grid;grid-template-columns:37% 1fr;gap:4%;align-items:center}
+.movie{grid-row:1;grid-column:2;position:relative}
+video,canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;box-shadow:0 10px 60px #06041950}
+video:fullscreen,canvas:fullscreen{object-fit:contain;background:#000;border-radius:0}
+.movie:before{content:'';position:absolute;inset:5px -5px -5px 5px;background:#a073ff;border-radius:21px;transform:rotate(2.5deg);z-index:-1}
+#watch{position:absolute;bottom:10%;left:5%;border-radius:100%;font-size:24px;width:62px;height:62px;padding:0 0 0 4px;box-shadow:0 0 0 7px #fff3}
+h1,h2,h3{font:900 clamp(43px,5.25vw,91px)/1.1 Festival,sans-serif;letter-spacing:-.035em;margin:24px 0}
+h1 span,.label,#mode{color:var(--sun)}
+.label,#mode{font-size:13px;font-weight:800;letter-spacing:.085em}
+p,li{color:var(--mute);max-width:52ch;margin:16px 0}
+.hero p,.raceCard p,.sets>p{font-size:clamp(16px,1.3vw,20px)}
+.buttons{margin:27px 0 6px;gap:16px}
+button,.button{border:none;background:var(--sun);color:#141327;font:800 16px/1.4 Manrope;cursor:pointer;padding:15px 25px;border-radius:14px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#fff7c0;color:#17152e}
+button:disabled{opacity:.6;cursor:default}
+.ghost,.quiet{border:1px solid #fff4;color:#fff9ed;background:none}
+.quiet,.quiet:hover{border:none;padding-inline:0;background:none;color:var(--mute)}
+.raceCard{padding:5%;border-radius:30px;background:linear-gradient(90deg,#090818f2,#09081aab 35%,transparent 68%),url(../assets/grandprix.webp) 70% center/cover}
+.raceCard p{max-width:39ch;color:#fff6ed;margin-bottom:32px}
+.sets{padding:75px 0}.sets>p{max-width:820px}
+#tabs{margin:28px 0 21px;gap:8px}#tabs button{padding:10px 19px;font-size:14px;border-radius:36px}
+#shows{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+#shows button{text-align:left;color:#fff9ef;background:linear-gradient(130deg,#302652,#201f38);display:flex;flex-direction:column;align-items:start;padding:25px;border:1px solid #fff1}
+#shows button:hover{border-color:var(--sun);background:#342d50}
+#shows b{color:var(--mint);font-size:13px}
+#shows strong{font:900 23px/1.2 Festival;letter-spacing:-.04em;margin:23px 0 11px}
+#shows span{font-weight:550;font-size:15px;color:var(--mute)}
+dialog{background:#121127;color:#fff9ed;border:none;padding:17px;border-radius:22px;width:min(94vw,143vh,1470px);max-height:96vh}
+dialog .line{flex-wrap:nowrap}dialog::backdrop{background:#080718eb}dialog .buttons{margin:14px 0 0;flex-shrink:0}dialog p{margin:14px 0 0}
+#race{padding:22px 0 80px}
+.stage{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(290px,1fr);gap:3vw;align-items:start;margin-top:27px}
+aside{padding:23px;border:1px solid var(--edge);border-radius:20px;background:#1a192e}
+aside h2{font-size:30px;margin:12px 0 25px}aside ol{padding-left:21px}aside li{margin-block:10px}
+aside p,aside li{font-size:15px}aside .small{font-size:13px;margin:0}
+.script{padding:14px;background:#ffffff0b;border-radius:12px;color:#fff}
+#guide{max-width:none;color:var(--mint)}#contacts .line{justify-content:flex-start}
+footer{padding:26px 0 45px;border-top:1px solid #fff3}
+@media(max-width:1060px){.hero{grid-template-columns:40% 1fr}.stage{grid-template-columns:1fr}#shows{grid-template-columns:repeat(2,1fr)}.pitch h1{font-size:5.7vw}dialog .line{flex-wrap:wrap;gap:5px}#how p{max-width:none}}
+@media(max-width:780px){
+header{height:auto;gap:18px;padding:19px 0 29px}nav{width:100%;order:3;gap:15px;justify-content:space-between}nav a{font-size:13px}
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding:5px 0 35px}
+#watch{width:42px;height:42px;font-size:18px}
+.movie{width:97%}.pitch h1,h2{font-size:clamp(36px,10.6vw,65px);margin:14px 0}
+.pitch br{display:block}.raceCard{padding:200px 20px 34px;background:linear-gradient(transparent 8%,#16152b 225px),url(../assets/grandprix.webp) 90% 0/auto 255px no-repeat,#16152b}
+button,.button{font-size:15px;padding:14px 16px}#shows{grid-template-columns:1fr}.line{gap:9px}
+.label{font-size:11px}#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs button{white-space:nowrap}#mode{font-size:11px}
+#mirror{font-size:13px}nav{gap:9px}
+}

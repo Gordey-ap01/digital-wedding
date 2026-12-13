@@ -34,8 +34,8 @@ const home = document.body.classList.contains('home')
 $('header').innerHTML = `<div class="wrap head">
 <a class="brand" href="index.html" aria-label="Lumé · презентация"><img src="assets/mark.svg" alt="">LUMÉ</a>
 <nav id="menu">${home ?
-  '<a href="#top" class="current">Презентация</a><a href="#scenes">Сцены вечера</a><a href="games.html">Игры</a><a href="#packages">Пакеты</a><a href="tech.html">Техгид '+svg('up')+'</a>' :
-  '<a href="index.html">Презентация</a><a href="games.html">Игры</a><a href="stage.html">Проектор</a><a href="tech.html">Техгид</a><a href="game-study.html">Исследование</a>'}
+  '<a href="#top" class="current">Презентация</a><a href="#scenes">Сцены вечера</a><a href="crowd.html">Весь зал</a><a href="#packages">Пакеты</a><a href="tech.html">Техгид '+svg('up')+'</a>' :
+  '<a href="index.html">Презентация</a><a href="crowd.html">Весь зал</a><a href="stage.html">Проектор</a><a href="tech.html">Техгид</a><a href="crowd-study.html">Исследование</a>'}
 </nav>
 <a class="btn outline topcta" href="${home?'#estimate':'tech.html#business'}">${home?'Рассчитать стоимость':'Экономика'} ${svg(home?'up':'down')}</a>
 <button class="navtoggle" aria-expanded="false" aria-controls="menu" aria-label="Меню">${svg('menu')}</button>

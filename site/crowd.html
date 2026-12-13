@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Весь зал · Свадебное шоу LUMÉ · Gordey_ap01</title>
+<meta name="description" content="Гости управляют гонкой голосом и повторяют движения за смешным гусем. Сценарии, видео и пульт ведущего.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="crowd/style.css"><script type="module" src="crowd/main.js"></script>
+</head><body>
+<header><a class="brand" href="https://gordey-ap01.github.io/digital-wedding/"><img src="assets/mark.svg" width="36" alt="">LUMÉ</a>
+<nav><a href="#main">Программа</a><a href="#race">Гонка</a><a href="crowd-study.html">Исследование ↗</a><button id="mirror" class="quiet">Проектор ↗</button></nav>
+<span>Gordey_ap01</span></header>
+<main id="main">
+<section class="hero">
+<div class="movie"><video id="film" playsinline preload="none" poster="crowd/goose.webp" src="crowd/goose.mp4"></video><button id="watch" aria-label="Смотреть видео">▶</button></div>
+<div class="pitch">
+<div class="label">01 &nbsp; / &nbsp; ВЕСЬ ЗАЛ · БЕЗ ТЕЛЕФОНОВ</div>
+<h1>Гусь на<br>свадьбе<span>!</span></h1>
+<p>Ведущий нажимает «Пуск». Зал хлопает в такт, ловит букет и перепрыгивает лимузин. Можно играть сидя.</p>
+<div class="buttons"><button id="cinema">▶ &nbsp; Пуск · 1:04</button><a href="crowd/goose.mp4" download="LUME-Гусь-на-свадьбе.mp4">Скачать MP4 ↓</a></div>
+</div></section>
+<section class="raceCard">
+<div><div class="label">02 &nbsp; / &nbsp; ТЕЛЕФОНЫ ГОСТЕЙ · ОДИН QR</div>
+<h2>Заведи<br>весь зал</h2><p>Две машины. Три старта по пять секунд. Чем дружнее гудят гости, тем быстрее едет их команда.</p>
+<a class="button" href="#race">Открыть гонку &nbsp; →</a></div></section>
+<section class="sets" id="extras">
+<div class="label">03 — 50 &nbsp; / &nbsp; КОРОТКИЕ СЦЕНЫ БЕЗ ТЕЛЕФОНОВ</div>
+<h2>На бис!</h2><p>Выберите, что сейчас удобно гостям. У каждого номера есть вступительная реплика для ведущего, музыкальный ритм и подсказки на экране. Можно запустить прямо в браузере.</p>
+<div id="tabs"></div><div id="shows"></div>
+</section>
+</main>
+<main id="race" hidden>
+<div class="line"><a href="#main">← Вся программа</a><b id="mode">Моторы любви</b></div>
+<div class="stage">
+<div><canvas id="screen" width="1600" height="900" aria-label="Экран заезда"></canvas>
+<div class="buttons" id="desk" hidden><button id="live">Подключить зал</button><button id="external" class="ghost">Окно проектора ↗</button><button id="abort" class="quiet" hidden>Сброс</button></div>
+<div id="contacts" hidden><p id="guide" role="status"></p><div class="line"><a id="url" href="#" target="_blank" rel="noopener" hidden>Проверить пульт гостя ↗</a><button id="close" class="quiet">Закрыть комнату</button></div></div>
+<div id="demo" hidden><div class="buttons"><button id="simulate">▶ &nbsp; Показать демо</button><button class="ghost" id="large">На весь экран</button></div><p>Это демонстрация с виртуальными командами. Рабочий QR создаёт общий сервер на компьютере ведущего.</p></div>
+</div>
+<aside id="how">
+<div class="label">ДЛЯ ВЕДУЩЕГО</div><h2>Как собрать зал</h2>
+<div id="install"><a class="button" href="https://github.com/Gordey-ap01/digital-wedding/releases/download/crowd-v2.0.0/LUME-Crowd-Windows-x64.zip">Скачать для Windows ↓</a>
+<p>Распакуйте ZIP и дважды нажмите <strong>START-SHOW.cmd</strong>. Откроется пульт сервера в браузере.</p></div>
+<ol><li>Нажмите «Подключить зал». Перенесите «Окно проектора» на второй экран, двойным нажатием раскройте его.</li>
+<li>Выключите музыку. Покажите QR, дайте гостям включить микрофон. Готовность обеих команд видна в пульте.</li>
+<li>Нажмите «Старт». Три коротких заезда с передышками, затем общий результат.</li></ol>
+<p class="script">«Сканируем код. Жмём микрофон и разрешаем доступ. Увидели свой цвет? На счёт три гудим, как мотор! Можно играть и кнопкой».</p>
+<p class="small">Временный адрес открывает через hostc гостевой пульт для тех, кто получил QR. Требуется интернет. Для банкета настройте постоянный HTTPS-адрес. <a href="crowd-study.html#server">Схема подключения ↗</a></p>
+</aside>
+</div>
+</main>
+<dialog id="curtain"><canvas width="1600" height="900"></canvas><div class="line"><p id="intro"></p><div class="buttons"><button id="start">Пуск</button><button id="big" class="ghost">На весь экран</button><button id="exit" class="quiet">Закрыть</button></div></div></dialog>
+<footer><span>LUMÉ · Gordey_ap01</span><a href="crowd-study.html">Как провести шоу</a><a href="https://gordey-ap01.github.io/digital-wedding/games.html#collection">Архив игр для малых групп ↗</a></footer>
+</body></html>

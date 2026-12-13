@@ -2,7 +2,15 @@
 
 Автор проекта — **Gordey_ap01**
 
-- [50 интерактивных игр](https://gordey-ap01.github.io/digital-wedding/games.html) для проектора, пары и гостей. [Гонка голосом](https://gordey-ap01.github.io/digital-wedding/games.html#game-1), [обзор 64 форматов](https://gordey-ap01.github.io/digital-wedding/game-study.html), [инструкция и проверка](GAMES.md), [переносная сборка Windows x64](https://github.com/Gordey-ap01/digital-wedding/releases/tag/games-v1.0.0).
+## Для большого зала
+
+[Программа и видеоролик](https://gordey-ap01.github.io/digital-wedding/crowd.html) · [скачать пульт Windows](https://github.com/Gordey-ap01/digital-wedding/releases/tag/crowd-v2.0.0) · [подключение и сценарий](SHOW.md) · [разбор рынка](https://gordey-ap01.github.io/digital-wedding/crowd-study.html)
+
+Для голосовой гонки запускайте **START-SHOW.cmd** из новой сборки. Каждый желающий открывает гостевой пульт по QR. Счёт двух команд ведёт общий сервер на компьютере ведущего. На сайте гонка доступна в деморежиме. Ролик «Гусь на свадьбе» и 48 коротких сцен на восьми механиках можно показывать без телефонов.
+
+## Другие разделы
+
+- [Архив для небольших групп](https://gordey-ap01.github.io/digital-wedding/games.html#collection) · [обзор 64 форматов](https://gordey-ap01.github.io/digital-wedding/game-study.html) · [инструкция старой версии](GAMES.md).
 - [Презентация для пары](https://gordey-ap01.github.io/digital-wedding/) с показом на 36 секунд, тремя программами и экспортом расчёта.
 - [Гид для команды](https://gordey-ap01.github.io/digital-wedding/tech.html) с планом зала, оптическим расчётом, алгоритмами шоу, выбором опор и чек-листом.
 - [Подбор оборудования](https://gordey-ap01.github.io/digital-wedding/tech.html#offers) с ценами продавцов, сравнением и списком закупки.

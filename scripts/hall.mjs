@@ -17,6 +17,7 @@ export function hall({port=49372,bind='0.0.0.0'}={}){
     const reject=()=>res.writeHead(404).end()
     if(req.method!=='GET'||!validHost(req))return reject()
     const file=req.url.split('?')[0].slice(1)||'games.html'
+    if(local(req)&&['crowd.html','crowd-study.html'].includes(file))return res.writeHead(302,{Location:'https://gordey-ap01.github.io/digital-wedding/'+file}).end()
     if(file==='hall-info'&&local(req))return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({addresses}))
     if(!/^(?:games\/(?:vendor\/)?|assets\/|data\/)?[a-zA-Z0-9_-]+\.[a-z0-9]+$/.test(file))return reject()
     if(!local(req)&&!/^guest\.html$|^base\.css$|^games\/pad\.css$|^games\/(controller|connection|input)\.js$|^assets\/(mark\.svg|[\w-]+\.woff2)$/.test(file))return reject()

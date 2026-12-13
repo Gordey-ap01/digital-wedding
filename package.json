@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "hall": "node scripts/hall.mjs",
+    "show": "node scripts/crowd.mjs",
+    "test:show": "node tests/crowd.mjs && node tests/show-ui.mjs",
     "test": "node tests/warp.mjs && node tests/games.mjs && node tests/room.mjs",
     "test:browser": "node tests/browser.mjs"
   },
@@ -13,6 +15,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "hostc": "2.2.0",
     "ws": "^8.23.2"
   },
   "devDependencies": {
